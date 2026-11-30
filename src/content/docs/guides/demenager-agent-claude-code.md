@@ -222,6 +222,50 @@ Ce script prévoit un **retour arrière automatique** : si la copie finale, la
 vérification de la connexion ou le démarrage à distance échoue, il arrête le
 nouvel agent et relance l'ancien.
 
+Le contrôle des bots, dans ce script, ressemble à ceci (une commande lancée
+sur le nouveau serveur via `ssh`) :
+
+```bash
+# Un processus « bun server.ts » par plugin de messagerie (ici Discord + Telegram).
+bots_up() { as_new "pgrep -u agent -f \"[b]un server[.]ts\" | wc -l" | grep -qx 2; }
+if ! bots_up; then
+  as_new "systemctl --user restart claude-agent"; sleep 90
+  bots_up || rollback "bots non connectés"
+fi
+```
+
+Deux détails comptent. Le motif `[b]un` empêche `pgrep` de se compter
+lui-même, puisque sa propre ligne de commande contient `[b]un` et pas `bun`.
+Et pas de guillemet simple dans la commande : `as_new` l'entoure déjà de
+guillemets simples pour `runuser -c '…'`.
+
+### 5.3 L'essai à blanc du script de bascule
+
+Une bascule ne se rejoue pas à volonté, puisque chaque essai coupe l'agent.
+Donne donc au script un mode où les actions sont **affichées** au lieu d'être
+faites, et où les vérifications en lecture seule tournent **pour de vrai** :
+
+```bash
+act() { if [[ ${ESSAI:-} == 1 ]]; then echo "[essai] $*"; else "$@"; fi; }
+if [[ ${ESSAI:-} == 1 ]]; then
+  systemctl() { echo "[essai] systemctl $*"; }
+  sleep() { :; }
+  as_new() {   # sur CE serveur, avec les mêmes guillemets qu'à distance
+    if [[ $1 =~ (enable|disable|restart|send-keys) ]]; then echo "[essai] là-bas : $1" >&2
+    else bash -c "$1"; fi
+  }
+fi
+```
+
+```bash
+ESSAI=1 ./bascule.sh                               # chemin heureux
+ESSAI=1 BOTS_PATTERN='[b]un absent' ./bascule.sh   # bot manquant → retour arrière
+```
+
+Ces deux essais, plus un `claude -p --strict-mcp-config` lancé à côté de
+l'agent en service, couvrent tout ce qui a raté chez nous, sans aucune
+coupure. Seul un vrai aller-retour entre deux serveurs teste le reste.
+
 Si un **deuxième agent** tourne sur le serveur, fais-en un témoin plutôt qu'un
 chef d'orchestre. Il vérifie de l'extérieur que l'ancien agent s'est bien arrêté
 (`ps -u agent`), puis que le nouveau répond dans les dix minutes, et te
@@ -362,7 +406,9 @@ Ce qui a changé entre-temps se récupère avec le même `rsync`, dans l'autre s
 - [ ] Aucune activation sur le nouveau serveur avant la bascule
 - [ ] Jetons filtrés par IP mis à jour
 - [ ] Pré-copie faite
+- [ ] Essai à blanc du script de bascule (chemin heureux + bot manquant)
 - [ ] Jour J : minuteurs arrêtés → dernière sauvegarde → agent arrêté → copie finale → démarrage
+- [ ] Les bots sont connectés (un processus par plugin), pas seulement le service
 - [ ] L'agent répond depuis le nouveau serveur
 - [ ] Rappels et tâches planifiées de session réarmés
 - [ ] Clé de migration retirée ; ancien serveur résilié après une semaine
