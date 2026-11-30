@@ -190,8 +190,20 @@ avec `useradd -u <uid>` identique.
 3. Ancien serveur : arrêter et désactiver l'agent.
 4. Copie finale : le même `rsync` avec `--delete`, qui ne transfère que les
    différences.
-5. Nouveau serveur : vérifier la connexion Claude, activer minuteurs et agent.
-6. L'agent confirme sur sa messagerie qu'il tourne au nouvel endroit.
+5. Nouveau serveur : vérifier la connexion Claude (sans plugins, voir 6.6),
+   activer minuteurs et agent.
+6. Vérifier que les **bots sont connectés**, pas seulement que le service
+   tourne : un processus par plugin de messagerie. S'il en manque, redémarrer
+   la session une fois, puis revenir en arrière.
+7. Annoncer le résultat par un canal indépendant des plugins (un `curl` vers
+   l'API d'un bot d'alerte), puis l'agent confirme sur sa messagerie.
+
+:::caution
+« Le service tourne » ne veut pas dire « l'agent est joignable ». Lors de notre
+bascule, le contrôle final ne regardait que le service : il a annoncé un succès
+alors que les bots n'étaient pas connectés, et il a fallu une intervention
+manuelle. Un contrôle de fin de bascule doit tester ce que l'humain utilise.
+:::
 
 :::danger
 **Jamais deux agents en même temps.** Les deux bots se disputeraient les
