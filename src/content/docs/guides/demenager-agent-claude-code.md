@@ -274,14 +274,33 @@ invalide le précédent. Copiée trop tôt, elle peut être périmée à l'arriv
 c'est pourquoi la copie finale se fait **après** l'arrêt de l'ancien agent.
 Au pire, un `/login` sur le nouveau serveur suffit.
 
-### 6.6 L'archive chargée en mémoire
+### 6.6 Le test de connexion qui coupe les bots
+
+Pour vérifier la connexion avant de démarrer l'agent, on lance un
+`claude -p "Réponds seulement OK"` sur le nouveau serveur. Mais ce Claude de test
+charge aussi les **plugins** de l'agent (bots Discord, Telegram…), qui échouent
+en mode non interactif. Claude Code **garde cet échec en cache** une quinzaine
+de minutes (« recent failure cached ») : l'agent, démarré juste après, a sauté
+la connexion de ses bots et est resté muet jusqu'à un `/mcp` manuel.
+
+Fais le test sans aucun serveur MCP :
+
+```bash
+claude -p "Réponds seulement OK" --strict-mcp-config
+```
+
+Et prévois un canal d'alerte indépendant des plugins (un simple `curl` vers
+l'API d'un bot) pour annoncer la fin de la bascule même si la messagerie
+principale ne répond pas.
+
+### 6.7 L'archive chargée en mémoire
 
 `curl --data-binary @archive` charge **tout le fichier en mémoire** avant de
 l'envoyer. Avec une archive de 1,6 Go sur un serveur de 4 Go, le garde-fou
 mémoire (`earlyoom`) tuait l'envoi sans message clair, plusieurs jours de
 suite. `curl -T archive` envoie en flux depuis le disque.
 
-### 6.7 Les autres pièges
+### 6.8 Les autres pièges
 
 - **`/tmp` en mémoire** : sur beaucoup de VPS, `/tmp` est un *tmpfs* de
   quelques Go ; un clone de 1,8 Go y a échoué. Mets les gros temporaires sur
