@@ -90,6 +90,12 @@ Les articles en `draft: true` sont exclus des listes et des routes.
   PEP 8 / PEP 257 / PEP 20 pour Python, guide TypeScript de Google / manuel TypeScript pour JS-TS, etc., avec
   les outils qui les vérifient, et des liens entre les articles complémentaires.
 
+- **Un guide par plateforme reprend les principes des guides généraux** (remarque du 16/12/2026 : « j'ai des
+  projets cloudflare, il me faudrait un guide qui reprend les idées des deux autres précédents, human readable,
+  simplicité, découpage » ; « mais avec des workers typescript ») : lisibilité, simplicité et découpage d'abord,
+  puis ce que la plateforme impose ; exemples dans le langage demandé, compilés avant publication ; liens
+  croisés avec les guides généraux.
+
 ### Composants et overrides
 
 - `src/components/SiteHeader.astro` — sert **à la fois** d'override du `Header`

@@ -9,6 +9,8 @@ cover: /covers/guides-javascript.svg
 
 JavaScript a une particularité qui pèse lourd quand on code avec un agent : le langage accepte presque tout. Un agent peut y empiler des `any`, des promesses imbriquées, des fonctions de deux cents lignes et trois façons différentes d'écrire la même boucle, et le programme tournera quand même. Les guides de style servent précisément à fermer ces portes. Cet article complète le guide [Vibe coding : poser le harnais avant d'écrire la première ligne](/blog/vibe-coding-harnais/) pour JavaScript et TypeScript : quelles références suivre, ce qui compte vraiment pour la lisibilité, et comment en faire des vérifications que l'agent ne peut pas ignorer.
 
+Pour un projet Cloudflare Workers, voir aussi [Cloudflare Workers en TypeScript : un code lisible avec un agent IA](/blog/cloudflare-workers-typescript-agents/).
+
 ## L'essentiel
 
 - Pour un projet neuf, écrivez en **TypeScript** : Google a lui-même arrêté de mettre à jour son guide JavaScript et recommande de migrer vers TypeScript.[^1]
