@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="460" viewBox="0 0 1080 460" role="img" aria-label="Schéma du harnais d'un agent de code : des guides avant l'action, des capteurs après, et une boucle de correction">
+  <rect width="1080" height="460" fill="#0B0B0E"/>
+  <rect x="0.5" y="0.5" width="1079" height="459" fill="none" stroke="#26262D"/>
+  <g font-family="Barlow, ui-sans-serif, system-ui, sans-serif">
+    <text x="40" y="52" fill="#93939C" font-size="18">Agent = modèle + harnais : guider avant, contrôler après</text>
+
+    <!-- Guides -->
+    <rect x="40" y="90" width="270" height="250" rx="12" fill="#16161B" stroke="#F5B400" stroke-width="2"/>
+    <text x="175" y="128" text-anchor="middle" fill="#F5B400" font-size="19">Guides (avant)</text>
+    <g fill="#F2F1ED" font-size="17">
+      <text x="64" y="172">AGENTS.md court</text>
+      <text x="64" y="208">Architecture simple</text>
+      <text x="64" y="244">Plan relu</text>
+      <text x="64" y="280">Test écrit d'abord</text>
+    </g>
+
+    <!-- Flèche guides → agent -->
+    <path d="M314 215H400M402 209L412 215L402 221" stroke="#F5B400" stroke-width="2.5" fill="none"/>
+
+    <!-- Agent -->
+    <rect x="416" y="150" width="210" height="130" rx="12" fill="#16161B" stroke="#35353D" stroke-width="1.5"/>
+    <circle cx="521" cy="195" r="16" fill="none" stroke="#35D6D6" stroke-width="2"/>
+    <circle cx="521" cy="195" r="5" fill="#35D6D6"/>
+    <text x="521" y="245" text-anchor="middle" fill="#F2F1ED" font-size="18">Agent</text>
+
+    <!-- Flèche agent → capteurs -->
+    <path d="M630 215H716M718 209L728 215L718 221" stroke="#35D6D6" stroke-width="2.5" fill="none"/>
+    <text x="674" y="200" text-anchor="middle" fill="#35D6D6" font-size="15">diff</text>
+
+    <!-- Capteurs -->
+    <rect x="732" y="90" width="308" height="250" rx="12" fill="#16161B" stroke="#35D6D6" stroke-width="2"/>
+    <text x="886" y="128" text-anchor="middle" fill="#35D6D6" font-size="19">Capteurs (après)</text>
+    <g fill="#F2F1ED" font-size="17">
+      <text x="756" y="172">Types stricts</text>
+      <text x="756" y="208">Linter : taille, complexité</text>
+      <text x="756" y="244">Règles de dépendances</text>
+      <text x="756" y="280">Tests</text>
+    </g>
+    <text x="756" y="316" fill="#93939C" font-size="15">déterministes : npm run check</text>
+
+    <!-- Boucle de correction -->
+    <path d="M886 344V400H521V290" stroke="#E8352B" stroke-width="2.5" fill="none"/>
+    <path d="M515 300L521 288L527 300" stroke="#E8352B" stroke-width="2.5" fill="none"/>
+    <text x="703" y="428" text-anchor="middle" fill="#E8352B" font-size="16">échec : message d'erreur qui dit comment corriger → l'agent recommence</text>
+  </g>
+</svg>
