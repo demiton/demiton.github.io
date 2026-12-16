@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="600" viewBox="0 0 1080 600" role="img" aria-label="Des lignes emmêlées traversent un cadre et en ressortent droites et ordonnées">
+  <defs>
+    <radialGradient id="halo" cx="55%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#6B4CE6" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#6B4CE6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1080" height="600" fill="#0B0B0E"/>
+  <rect width="1080" height="600" fill="url(#halo)"/>
+
+  <!-- Trame de fond -->
+  <g stroke="#26262D" stroke-width="1">
+    <path d="M180 0V600M360 0V600M540 0V600M720 0V600M900 0V600"/>
+    <path d="M0 150H1080M0 300H1080M0 450H1080"/>
+  </g>
+
+  <!-- Code généré sans contrôle : des lignes qui s'emmêlent -->
+  <g fill="none" stroke="#35D6D6" stroke-opacity="0.55" stroke-width="2">
+    <path d="M60 140C160 60 200 260 280 170S380 330 470 230"/>
+    <path d="M60 220C140 340 230 90 300 250S400 140 470 270"/>
+    <path d="M60 300C180 200 170 430 290 330S390 250 470 310"/>
+    <path d="M60 380C150 470 240 280 320 420S420 300 470 350"/>
+    <path d="M60 460C190 380 210 540 300 450S410 420 470 390"/>
+    <path d="M90 100C120 300 260 500 470 290"/>
+    <path d="M80 520C200 420 240 120 470 330"/>
+  </g>
+
+  <!-- Le harnais : un cadre qui canalise -->
+  <rect x="470" y="200" width="140" height="200" rx="6" fill="#16161B" stroke="#F2F1ED" stroke-width="2.5"/>
+  <g stroke="#F5B400" stroke-width="2.5">
+    <path d="M470 240H610M470 280H610M470 320H610M470 360H610"/>
+  </g>
+
+  <!-- Code lisible : des lignes droites, courtes, alignées -->
+  <g stroke="#F2F1ED" stroke-width="5" stroke-linecap="round">
+    <path d="M660 240H900"/>
+    <path d="M700 280H860"/>
+    <path d="M700 320H940"/>
+    <path d="M660 360H820"/>
+  </g>
+  <circle cx="985" cy="300" r="14" fill="#E8352B"/>
+  <circle cx="985" cy="300" r="28" fill="none" stroke="#E8352B" stroke-opacity="0.4" stroke-width="1.5"/>
+</svg>
