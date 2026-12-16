@@ -82,6 +82,14 @@ Deux collections, déclarées dans `src/content.config.ts` :
 
 Les articles en `draft: true` sont exclus des listes et des routes.
 
+### Règles de rédaction (remarques de l'utilisateur)
+
+- **Un article sur une pratique de code renvoie aux guides de style du langage**, un article par langage
+  (remarque du 16/12/2026 : « tu ne parles pas des bonnes pratiques et des guides que l'on peut suivre suivant
+  les langages comme https://python.sdv.u-pariscite.fr/16_bonnes_pratiques/ » ; « un article par langage ») :
+  PEP 8 / PEP 257 / PEP 20 pour Python, guide TypeScript de Google / manuel TypeScript pour JS-TS, etc., avec
+  les outils qui les vérifient, et des liens entre les articles complémentaires.
+
 ### Composants et overrides
 
 - `src/components/SiteHeader.astro` — sert **à la fois** d'override du `Header`

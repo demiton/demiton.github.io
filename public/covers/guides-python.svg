@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="600" viewBox="0 0 1080 600" role="img" aria-label="Trois guides de style Python, et une page de code bien alignée">
+  <defs>
+    <radialGradient id="halo" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#F5B400" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#35D6D6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1080" height="600" fill="#0B0B0E"/>
+  <rect width="1080" height="600" fill="url(#halo)"/>
+
+  <!-- Trame de fond -->
+  <g stroke="#26262D" stroke-width="1">
+    <path d="M180 0V600M360 0V600M540 0V600M720 0V600M900 0V600"/>
+    <path d="M0 150H1080M0 300H1080M0 450H1080"/>
+  </g>
+
+  <!-- Trois guides -->
+  <g stroke-width="2.5">
+    <rect x="120" y="150" width="90" height="300" rx="6" fill="#16161B" stroke="#F5B400"/>
+    <rect x="230" y="130" width="90" height="320" rx="6" fill="#16161B" stroke="#35D6D6"/>
+    <rect x="340" y="170" width="90" height="280" rx="6" fill="#16161B" stroke="#6B4CE6"/>
+  </g>
+  <g stroke-width="3" stroke-linecap="round">
+    <path d="M145 190H185M145 210H175" stroke="#F5B400"/>
+    <path d="M255 170H295M255 190H285" stroke="#35D6D6"/>
+    <path d="M365 210H405M365 230H395" stroke="#6B4CE6"/>
+  </g>
+
+  <!-- Page de code bien rangée -->
+  <rect x="540" y="130" width="420" height="320" rx="10" fill="#16161B" stroke="#F2F1ED" stroke-width="2.5"/>
+  <g stroke-linecap="round" stroke-width="6">
+    <path d="M580 180H700" stroke="#E8352B"/>
+    <path d="M610 220H820" stroke="#F2F1ED"/>
+    <path d="M610 260H760" stroke="#F2F1ED"/>
+    <path d="M640 300H880" stroke="#35D6D6"/>
+    <path d="M610 340H790" stroke="#F2F1ED"/>
+    <path d="M580 380H660" stroke="#E8352B"/>
+  </g>
+  <circle cx="925" cy="165" r="10" fill="#E8352B"/>
+</svg>

@@ -197,6 +197,8 @@ Un point de départ d'une trentaine de lignes :
 
 Chaque fois que l'agent commet une erreur qui revient, ajoutez **une** ligne — et si elle peut devenir une règle de lint ou un test, faites-en une règle de lint ou un test.
 
+Pour les règles de style propres à chaque langage — PEP 8 et le Zen de Python, le guide TypeScript de Google, Prettier, typescript-eslint — et un `AGENTS.md` type par langage, voir les deux articles compagnons : [Python : les guides de style à donner à son agent IA](/blog/python-guides-de-style-agents/) et [JavaScript et TypeScript : les guides de style à donner à son agent IA](/blog/javascript-typescript-guides-de-style-agents/).
+
 ## Étape 4 — Planifier, tester d'abord, avancer par petits pas
 
 **Un plan avant le code.** Demandez d'abord un plan (fichiers touchés, fonctions créées, ce qui sera réutilisé), relisez-le, puis faites exécuter. C'est le moment le moins cher pour refuser une abstraction inutile. Le développement piloté par spécification (« spec-driven development ») pousse l'idée plus loin ; Thoughtworks le classe encore « à évaluer » et Böckeler note que les outils actuels produisent souvent des spécifications longues et répétitives, difficiles à relire.[^37][^38] Une page de plan suffit le plus souvent.
