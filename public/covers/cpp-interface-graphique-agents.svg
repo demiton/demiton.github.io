@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="600" viewBox="0 0 1080 600" role="img" aria-label="Une fenêtre d'application avec boutons et curseur, reliée par une fine couche à un cœur de code bien rangé">
+  <defs>
+    <radialGradient id="halo" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#F5B400" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#F5B400" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1080" height="600" fill="#0B0B0E"/>
+  <rect width="1080" height="600" fill="url(#halo)"/>
+
+  <!-- Trame de fond -->
+  <g stroke="#26262D" stroke-width="1">
+    <path d="M180 0V600M360 0V600M540 0V600M720 0V600M900 0V600"/>
+    <path d="M0 150H1080M0 300H1080M0 450H1080"/>
+  </g>
+
+  <!-- Fenêtre d'application (interface) -->
+  <rect x="90" y="170" width="350" height="260" rx="10" fill="#16161B" stroke="#F5B400" stroke-width="2.5"/>
+  <path d="M90 210H440" stroke="#F5B400" stroke-width="2"/>
+  <g fill="#F5B400">
+    <circle cx="116" cy="190" r="6"/>
+    <circle cx="138" cy="190" r="6" fill-opacity="0.6"/>
+    <circle cx="160" cy="190" r="6" fill-opacity="0.3"/>
+  </g>
+  <!-- Champs et boutons -->
+  <rect x="120" y="240" width="200" height="30" rx="4" fill="none" stroke="#F2F1ED" stroke-width="2"/>
+  <rect x="120" y="290" width="140" height="30" rx="4" fill="none" stroke="#F2F1ED" stroke-width="2"/>
+  <rect x="330" y="240" width="80" height="30" rx="6" fill="#F5B400"/>
+  <!-- Curseur (slider) -->
+  <path d="M120 365H410" stroke="#F2F1ED" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="300" cy="365" r="11" fill="#0B0B0E" stroke="#F5B400" stroke-width="3"/>
+  <path d="M120 365H289" stroke="#F5B400" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Flèche vers la couche mince -->
+  <path d="M446 300H520M522 294L532 300L522 306" stroke="#F5B400" stroke-width="2.5" fill="none"/>
+
+  <!-- Couche mince (modèle de vue / signaux) -->
+  <rect x="540" y="230" width="90" height="140" rx="8" fill="#16161B" stroke="#35D6D6" stroke-width="2.5"/>
+  <g stroke="#35D6D6" stroke-width="4" stroke-linecap="round">
+    <path d="M560 270H610M560 300H600M560 330H610"/>
+  </g>
+
+  <!-- Flèche vers le cœur -->
+  <path d="M634 300H700M702 294L712 300L702 306" stroke="#35D6D6" stroke-width="2.5" fill="none"/>
+
+  <!-- Cœur pur, bien rangé -->
+  <rect x="720" y="170" width="260" height="260" rx="10" fill="#16161B" stroke="#F2F1ED" stroke-width="2.5"/>
+  <text x="752" y="232" font-family="IBM Plex Mono, monospace" font-size="30" fill="#E8352B">{ }</text>
+  <g stroke-linecap="round" stroke-width="6">
+    <path d="M790 270H930" stroke="#F2F1ED"/>
+    <path d="M790 310H900" stroke="#F2F1ED"/>
+    <path d="M790 350H940" stroke="#F2F1ED"/>
+    <path d="M760 390H830" stroke="#E8352B"/>
+  </g>
+</svg>
